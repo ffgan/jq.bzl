@@ -15,7 +15,7 @@ use_repo(toolchains, "jq_toolchains")
 register_toolchains("@jq_toolchains//:all")
 
 bazel_dep(name = "bazelrc-preset.bzl", version = "1.2.0", dev_dependency = True)
-bazel_dep(name = "buildifier_prebuilt", version = "8.2.2", dev_dependency = True)
+bazel_dep(name = "buildifier_prebuilt", version = "8.2.1.1", dev_dependency = True)
 
 git_override(
     module_name = "bazelrc-preset.bzl",
@@ -23,11 +23,4 @@ git_override(
     patch_strip = 0,
     patches = [],
     remote = "https://github.com/bazel-contrib/bazelrc-preset.bzl",
-)
-
-
-git_override(
-    module_name = "buildifier_prebuilt",
-    tag = "8.2.2",
-    remote = "https://github.com/ffgan/buildifier-prebuilt",
 )
